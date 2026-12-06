@@ -7,7 +7,7 @@
       "muted": false
     },
     "stockout": {
-      "lastSentDate": null,
+      "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "muted": false
     },
@@ -18,6 +18,28 @@
     }
   },
   "feed": [
+    {
+      "id": "2026-12-07-stockout",
+      "ts": "2026-12-06T19:53:27.839Z",
+      "date": "2026-12-07",
+      "time": "11:30",
+      "alertId": "stockout",
+      "title": "품절 위험",
+      "message": "김밥 3종이 오후 2시 전에 품절될 수 있어요. 재료가 남아 있으면 한 배치 더 준비하세요.",
+      "evidence": [
+        "참치김밥: 오늘 28개 (7일 평균 같은 시각 11개, +161%) · 남은 32개 · 예상 소진 오후 1시 19분",
+        "불고기김밥: 오늘 21개 (7일 평균 같은 시각 8개, +163%) · 남은 27개 · 예상 소진 오후 1시 32분",
+        "치즈김밥: 오늘 23개 (7일 평균 같은 시각 9개, +156%) · 남은 29개 · 예상 소진 오후 1시 36분"
+      ],
+      "action": {
+        "label": "한 배치 더 준비하기",
+        "detail": "현재 속도가 이어지면 마감까지 참치김밥·불고기김밥·치즈김밥 합계 약 176개 부족"
+      },
+      "delivered": {
+        "sent": 0,
+        "failed": 0
+      }
+    },
     {
       "id": "2026-12-07-sales_drop",
       "ts": "2026-12-06T19:42:24.991Z",
@@ -40,23 +62,37 @@
   ],
   "lastEval": {
     "sales_drop": {
-      "at": "2026-12-07 15:00",
-      "status": "sent",
-      "metrics": {
-        "cum": 393500,
-        "avgCum": 604575,
-        "dropPct": 35
-      }
-    },
-    "stockout": {
-      "at": "2026-12-07 15:00",
+      "at": "2026-12-07 11:30",
       "status": "not-triggered",
-      "reason": "마감 전 소진 예상 메뉴 없음",
-      "reasonKo": "마감 전 소진 예상 메뉴 없음",
+      "reason": "오후 2시 이전",
+      "reasonKo": "오후 2시 이전",
       "metrics": {}
     },
+    "stockout": {
+      "at": "2026-12-07 11:30",
+      "status": "sent",
+      "metrics": {
+        "risks": [
+          {
+            "id": "tuna",
+            "ratio": 2.61,
+            "eta": 13.32
+          },
+          {
+            "id": "bulgogi",
+            "ratio": 2.63,
+            "eta": 13.54
+          },
+          {
+            "id": "cheese",
+            "ratio": 2.56,
+            "eta": 13.6
+          }
+        ]
+      }
+    },
     "closing_summary": {
-      "at": "2026-12-07 15:00",
+      "at": "2026-12-07 11:30",
       "status": "not-triggered",
       "reason": "아직 영업 중",
       "reasonKo": "아직 영업 중",
