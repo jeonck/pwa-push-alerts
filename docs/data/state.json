@@ -12,12 +12,38 @@
       "muted": false
     },
     "closing_summary": {
-      "lastSentDate": null,
+      "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "muted": false
     }
   },
   "feed": [
+    {
+      "id": "2026-12-07-closing_summary",
+      "ts": "2026-12-06T19:56:40.379Z",
+      "date": "2026-12-07",
+      "time": "21:10",
+      "alertId": "closing_summary",
+      "title": "마감 요약",
+      "message": "오늘 총매출 957,900원, 주문 113건, 최고 메뉴 어묵. 환불·할인·팁을 나눠 한 장으로 정리했어요. 내일 제안 2개가 아침 브리핑에 있어요.",
+      "evidence": [
+        "총매출 957,900원",
+        "주문 113건",
+        "최고 메뉴 어묵 90개 (180,000원)",
+        "환불 −14,900원 (3건)",
+        "할인 −27,900원",
+        "순매출 915,100원 (총매출 − 환불 − 할인)",
+        "팁 5,200원 (매출과 별도)"
+      ],
+      "action": {
+        "label": "아침 브리핑 확인",
+        "detail": "어묵 준비량 늘리기 · 순대 준비량 줄이기"
+      },
+      "delivered": {
+        "sent": 0,
+        "failed": 0
+      }
+    },
     {
       "id": "2026-12-07-stockout",
       "ts": "2026-12-06T19:53:27.839Z",
@@ -62,42 +88,41 @@
   ],
   "lastEval": {
     "sales_drop": {
-      "at": "2026-12-07 11:30",
+      "at": "2026-12-07 21:10",
       "status": "not-triggered",
-      "reason": "오후 2시 이전",
-      "reasonKo": "오후 2시 이전",
+      "reason": "영업시간 아님",
+      "reasonKo": "영업시간 아님",
       "metrics": {}
     },
     "stockout": {
-      "at": "2026-12-07 11:30",
-      "status": "sent",
-      "metrics": {
-        "risks": [
-          {
-            "id": "tuna",
-            "ratio": 2.61,
-            "eta": 13.32
-          },
-          {
-            "id": "bulgogi",
-            "ratio": 2.63,
-            "eta": 13.54
-          },
-          {
-            "id": "cheese",
-            "ratio": 2.56,
-            "eta": 13.6
-          }
-        ]
-      }
+      "at": "2026-12-07 21:10",
+      "status": "not-triggered",
+      "reason": "영업시간 아님",
+      "reasonKo": "영업시간 아님",
+      "metrics": {}
     },
     "closing_summary": {
-      "at": "2026-12-07 11:30",
-      "status": "not-triggered",
-      "reason": "아직 영업 중",
-      "reasonKo": "아직 영업 중",
-      "metrics": {}
+      "at": "2026-12-07 21:10",
+      "status": "sent",
+      "metrics": {
+        "gross": 957900,
+        "net": 915100
+      }
     }
   },
-  "briefing": null
+  "briefing": {
+    "forDate": "2026-12-08",
+    "items": [
+      {
+        "title": "어묵 준비량 늘리기",
+        "detail": "90개 → 100개",
+        "evidence": "오늘 90/90개 전량 소진"
+      },
+      {
+        "title": "순대 준비량 줄이기",
+        "detail": "40개 → 17개",
+        "evidence": "오늘 24개 남음 (소진율 40%)"
+      }
+    ]
+  }
 }

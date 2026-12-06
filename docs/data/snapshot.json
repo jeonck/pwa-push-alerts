@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T19:53:27.839Z",
+  "generatedAt": "2026-12-06T19:56:40.379Z",
   "business": {
     "name": "모닝김밥 분식",
     "open": 7,
@@ -13,18 +13,18 @@
   },
   "asOf": {
     "date": "2026-12-07",
-    "time": "11:30",
-    "upto": 11,
+    "time": "21:10",
+    "upto": 21,
     "weekday": "월",
-    "label": "오전 11시 기준",
-    "scenario": "hot_menu",
-    "scenarioLabel": "김밥 판매 폭주 · 품절 위험"
+    "label": "오후 9시 기준",
+    "scenario": "closing_day",
+    "scenarioLabel": "영업 종료 · 마감 요약"
   },
   "kpi": {
-    "todaySales": 213200,
-    "avgSales": 200700,
-    "diffPct": 6,
-    "orders": 25,
+    "todaySales": 957900,
+    "avgSales": 966900,
+    "diffPct": -1,
+    "orders": 113,
     "rain": false
   },
   "hourly": {
@@ -36,20 +36,20 @@
       0,
       0,
       0,
-      39800,
-      71200,
-      49500,
-      52700,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      36800,
+      66700,
+      45900,
+      48400,
+      97300,
+      133700,
+      108100,
+      58900,
+      47700,
+      55900,
+      84600,
+      99100,
+      56200,
+      18600,
       0,
       0,
       0
@@ -89,39 +89,39 @@
       "name": "참치김밥",
       "category": "김밥",
       "prepared": 60,
-      "sold": 28,
-      "left": 32,
-      "pace": 2.61,
-      "eta": 13.32
+      "sold": 51,
+      "left": 9,
+      "pace": 0.98,
+      "eta": null
     },
     {
       "id": "cheese",
       "name": "치즈김밥",
       "category": "김밥",
       "prepared": 52,
-      "sold": 23,
-      "left": 29,
-      "pace": 2.56,
-      "eta": 13.6
+      "sold": 44,
+      "left": 8,
+      "pace": 1.01,
+      "eta": null
     },
     {
       "id": "bulgogi",
       "name": "불고기김밥",
       "category": "김밥",
       "prepared": 48,
-      "sold": 21,
-      "left": 27,
-      "pace": 2.63,
-      "eta": 13.54
+      "sold": 22,
+      "left": 26,
+      "pace": 0.56,
+      "eta": null
     },
     {
       "id": "tteok",
       "name": "떡볶이",
       "category": "분식",
       "prepared": 85,
-      "sold": 15,
-      "left": 70,
-      "pace": 1.04,
+      "sold": 72,
+      "left": 13,
+      "pace": 1.03,
       "eta": null
     },
     {
@@ -129,8 +129,8 @@
       "name": "라면",
       "category": "분식",
       "prepared": 72,
-      "sold": 12,
-      "left": 60,
+      "sold": 59,
+      "left": 13,
       "pace": 0.98,
       "eta": null
     },
@@ -139,9 +139,9 @@
       "name": "어묵",
       "category": "분식",
       "prepared": 90,
-      "sold": 16,
-      "left": 74,
-      "pace": 1.02,
+      "sold": 90,
+      "left": 0,
+      "pace": 1.18,
       "eta": null
     },
     {
@@ -149,45 +149,71 @@
       "name": "순대",
       "category": "분식",
       "prepared": 40,
-      "sold": 5,
-      "left": 35,
-      "pace": 0.95,
+      "sold": 16,
+      "left": 24,
+      "pace": 0.53,
       "eta": null
     }
   ],
   "gates": {
     "sales_drop": {
       "status": "not-triggered",
-      "reason": "오후 2시 이전",
-      "reasonKo": "오후 2시 이전",
-      "at": "2026-12-07 11:30",
+      "reason": "영업시간 아님",
+      "reasonKo": "영업시간 아님",
+      "at": "2026-12-07 21:10",
       "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "maxFalsePositives": 3,
       "muted": false
     },
     "stockout": {
-      "status": "sent",
-      "reason": null,
-      "reasonKo": null,
-      "at": "2026-12-07 11:30",
+      "status": "not-triggered",
+      "reason": "영업시간 아님",
+      "reasonKo": "영업시간 아님",
+      "at": "2026-12-07 21:10",
       "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "maxFalsePositives": 3,
       "muted": false
     },
     "closing_summary": {
-      "status": "not-triggered",
-      "reason": "아직 영업 중",
-      "reasonKo": "아직 영업 중",
-      "at": "2026-12-07 11:30",
-      "lastSentDate": null,
+      "status": "sent",
+      "reason": null,
+      "reasonKo": null,
+      "at": "2026-12-07 21:10",
+      "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "maxFalsePositives": 3,
       "muted": false
     }
   },
   "feed": [
+    {
+      "id": "2026-12-07-closing_summary",
+      "ts": "2026-12-06T19:56:40.379Z",
+      "date": "2026-12-07",
+      "time": "21:10",
+      "alertId": "closing_summary",
+      "title": "마감 요약",
+      "message": "오늘 총매출 957,900원, 주문 113건, 최고 메뉴 어묵. 환불·할인·팁을 나눠 한 장으로 정리했어요. 내일 제안 2개가 아침 브리핑에 있어요.",
+      "evidence": [
+        "총매출 957,900원",
+        "주문 113건",
+        "최고 메뉴 어묵 90개 (180,000원)",
+        "환불 −14,900원 (3건)",
+        "할인 −27,900원",
+        "순매출 915,100원 (총매출 − 환불 − 할인)",
+        "팁 5,200원 (매출과 별도)"
+      ],
+      "action": {
+        "label": "아침 브리핑 확인",
+        "detail": "어묵 준비량 늘리기 · 순대 준비량 줄이기"
+      },
+      "delivered": {
+        "sent": 0,
+        "failed": 0
+      }
+    },
     {
       "id": "2026-12-07-stockout",
       "ts": "2026-12-06T19:53:27.839Z",
@@ -230,10 +256,24 @@
       }
     }
   ],
-  "briefing": null,
+  "briefing": {
+    "forDate": "2026-12-08",
+    "items": [
+      {
+        "title": "어묵 준비량 늘리기",
+        "detail": "90개 → 100개",
+        "evidence": "오늘 90/90개 전량 소진"
+      },
+      {
+        "title": "순대 준비량 줄이기",
+        "detail": "40개 → 17개",
+        "evidence": "오늘 24개 남음 (소진율 40%)"
+      }
+    ]
+  },
   "lastRun": {
     "action": "evaluate",
-    "at": "2026-12-06T19:53:27.841Z",
+    "at": "2026-12-06T19:56:40.384Z",
     "subscribers": 0,
     "pushed": true
   }
