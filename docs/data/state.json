@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "alerts": {
+    "sales_drop": {
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "muted": false
+    },
+    "stockout": {
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "muted": false
+    },
+    "closing_summary": {
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "muted": false
+    }
+  },
+  "feed": [],
+  "lastEval": {
+    "sales_drop": {
+      "at": "2026-12-07 15:00",
+      "status": "not-triggered",
+      "reason": "평소 대비 −1% (기준 −30%)",
+      "reasonKo": "평소 대비 −1% (기준 −30%)",
+      "metrics": {
+        "cum": 599900,
+        "avgCum": 604575,
+        "dropPct": 1
+      }
+    },
+    "stockout": {
+      "at": "2026-12-07 15:00",
+      "status": "not-triggered",
+      "reason": "마감 전 소진 예상 메뉴 없음",
+      "reasonKo": "마감 전 소진 예상 메뉴 없음",
+      "metrics": {}
+    },
+    "closing_summary": {
+      "at": "2026-12-07 15:00",
+      "status": "not-triggered",
+      "reason": "아직 영업 중",
+      "reasonKo": "아직 영업 중",
+      "metrics": {}
+    }
+  },
+  "briefing": null
+}

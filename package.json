@@ -1,0 +1,23 @@
+{
+  "name": "pwa-push-alerts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA Web Push 알림 단위 모듈(alertkit) + 실시간 대시보드 데모. 서버는 GitHub Actions 트리거 방식.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "keys": "node scripts/gen-keys.mjs",
+    "history": "node scripts/gen-history.mjs",
+    "simulate": "DRY_RUN=1 node server/run.mjs",
+    "serve": "npx --yes http-server docs -p 8080 -c-1"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "http_ece": "^1.2.1"
+  }
+}

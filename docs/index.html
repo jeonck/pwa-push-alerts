@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>알림 3종 · 사장님 실시간 대시보드</title>
+  <meta name="description" content="PWA 푸시 알림 모듈(alertkit) 데모 — 매출 급감 · 품절 위험 · 마감 요약" />
+  <meta name="theme-color" content="#e0520e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <div>
+        <p class="eyebrow">실시간 대시보드 · alertkit 데모</p>
+        <h1 id="biz">사장님 대시보드</h1>
+      </div>
+      <div class="live" id="live" role="status" aria-live="polite">
+        <span class="dot"></span><span id="liveText">불러오는 중…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="lead">알림이 많아지면 사장님은 전부 끕니다. 그래서 <b>3종만</b> 만들었어요. 같은 알림은 하루 1회, 야간(22:00–07:00) 발송 금지, 오탐 3회면 자동 중지. 모든 알림에는 근거 숫자가 붙습니다.</p>
+
+    <!-- 알림 설정 -->
+    <section class="card setup" id="setup" aria-labelledby="h-setup">
+      <h2 id="h-setup">내 기기 알림 설정</h2>
+      <div class="setup-grid">
+        <div class="step">
+          <span class="stepno">1</span>
+          <div>
+            <p class="step-t">푸시 알림 받기</p>
+            <p class="step-d" id="pushState">확인 중…</p>
+          </div>
+          <button class="btn primary" id="btnSub" type="button">알림 켜기</button>
+        </div>
+        <div class="step">
+          <span class="stepno">2</span>
+          <div>
+            <p class="step-t">홈 화면에 앱으로 설치</p>
+            <p class="step-d" id="installState">브라우저 메뉴의 ‘홈 화면에 추가’</p>
+          </div>
+          <button class="btn" id="btnInstall" type="button" hidden>설치</button>
+        </div>
+      </div>
+      <p class="hint" id="subHint" hidden></p>
+    </section>
+
+    <!-- 핵심 지표 -->
+    <section class="kpis" aria-label="오늘 핵심 지표">
+      <div class="card kpi"><p class="k-l">오늘 누적 매출 <span class="k-s" id="asOf"></span></p><p class="k-v" id="kSales">–</p></div>
+      <div class="card kpi"><p class="k-l">최근 4주 <span id="kWd"></span>요일 평균(같은 시각)</p><p class="k-v" id="kAvg">–</p></div>
+      <div class="card kpi"><p class="k-l">평소 대비</p><p class="k-v" id="kDiff">–</p></div>
+      <div class="card kpi"><p class="k-l">주문 수</p><p class="k-v" id="kOrders">–</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-chart">
+      <div class="card-h"><h2 id="h-chart">시간대별 매출</h2>
+        <div class="legend"><span><i class="sw bar"></i>오늘</span><span><i class="sw line"></i>최근 4주 평균</span></div></div>
+      <div id="chart" class="chart" role="img" aria-label="시간대별 오늘 매출과 4주 평균 비교 차트"></div>
+    </section>
+
+    <!-- 알림 3종 -->
+    <section aria-labelledby="h-alerts">
+      <h2 class="sec" id="h-alerts">알림 3종</h2>
+      <div class="alerts" id="alerts"></div>
+    </section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="h-menu">
+        <h2 id="h-menu">인기 메뉴 재고</h2>
+        <div id="menu" class="menu"></div>
+      </section>
+      <section class="card" aria-labelledby="h-brief">
+        <h2 id="h-brief">내일 아침 브리핑</h2>
+        <div id="brief"><p class="muted">마감 요약이 발송되면 내일 제안 2개가 여기에 담겨요.</p></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="h-feed">
+      <h2 id="h-feed">알림 기록</h2>
+      <div id="feed" class="feed"><p class="muted">아직 발송된 알림이 없어요.</p></div>
+    </section>
+
+    <!-- 데모 트리거 -->
+    <section class="card demo" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo">데모 트리거</h2>
+      <p class="muted">GitHub에는 상시 서버가 없으니, 서버 역할을 <b>GitHub Actions 워크플로</b>가 맡아요. 아래 버튼이 워크플로를 한 번 실행(트리거)하면 알림 엔진이 돌고, 푸시가 이 기기로 도착하면서 위 대시보드가 실시간으로 바뀝니다.</p>
+
+      <div class="seg" role="tablist" aria-label="실행 방식">
+        <button type="button" role="tab" id="modeActions" aria-selected="true">GitHub Actions 서버</button>
+        <button type="button" role="tab" id="modeLocal" aria-selected="false">브라우저 시뮬레이션</button>
+      </div>
+
+      <div class="scen" id="scen" role="radiogroup" aria-label="시나리오"></div>
+
+      <div class="row">
+        <label class="fld">기준 시각 <small>(비우면 시나리오 기본)</small>
+          <input type="time" id="simTime" />
+        </label>
+        <div class="btns">
+          <button class="btn primary" id="btnRun" type="button">▶ 알림 평가 실행</button>
+          <button class="btn" id="btnTest" type="button">✉ 테스트 푸시</button>
+          <button class="btn ghost" id="btnReset" type="button">⟲ 오늘 발송 기록 초기화</button>
+        </div>
+      </div>
+      <p class="run-note" id="runNote" hidden></p>
+
+      <details class="pat" id="patBox">
+        <summary>GitHub 연결 설정 <span id="patState" class="pill">미설정</span></summary>
+        <div class="pat-in">
+          <label class="fld">저장소 <small>owner/repo</small>
+            <input type="text" id="repoInput" placeholder="owner/repo" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="fld">Fine-grained 토큰 <small>이 저장소 1개 · Actions: Read and write 권한만</small>
+            <input type="password" id="patInput" placeholder="github_pat_…" autocomplete="off" />
+          </label>
+          <div class="btns">
+            <button class="btn" id="btnPatSave" type="button">저장</button>
+            <button class="btn ghost" id="btnPatClear" type="button">삭제</button>
+            <a class="btn ghost" id="lnkActions" target="_blank" rel="noopener">Actions 열기 ↗</a>
+          </div>
+          <p class="hint">토큰은 이 브라우저의 localStorage에만 저장되고 GitHub API 호출 외에는 어디에도 전송되지 않아요. 데모용이니 권한을 최소로 두고 쓰지 않을 때는 삭제하세요. 토큰 없이도 Actions 탭에서 <b>Run workflow</b>로 직접 실행할 수 있어요(아래 ‘구독 정보’를 입력).</p>
+          <div class="subbox" id="subBox" hidden>
+            <p class="step-t">이 기기의 구독 정보 (Actions 수동 실행/Secret용)</p>
+            <textarea id="subJson" readonly rows="4"></textarea>
+            <button class="btn" id="btnCopySub" type="button">복사</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <p>구성 · <code>docs/alertkit</code>(클라이언트·SW·정책) + <code>server/alertkit</code>(발송) = 다른 서비스에 가져다 쓰는 단위 모듈. 이 화면과 규칙(<code>docs/app</code>)은 데모입니다.</p>
+    </footer>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="dlg" class="dlg">
+    <form method="dialog">
+      <p id="dlgText"></p>
+      <div class="btns end">
+        <button class="btn" value="no">아니요</button>
+        <button class="btn primary" value="yes">오탐으로 기록</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

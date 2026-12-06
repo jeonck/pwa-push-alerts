@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-06T19:17:22.191Z",
+  "business": {
+    "name": "모닝김밥 분식",
+    "open": 7,
+    "close": 21
+  },
+  "policy": {
+    "quietStart": 22,
+    "quietEnd": 7,
+    "maxFalsePositives": 3
+  },
+  "asOf": {
+    "date": "2026-12-07",
+    "time": "15:00",
+    "upto": 15,
+    "weekday": "월",
+    "label": "오후 3시 기준",
+    "scenario": "normal",
+    "scenarioLabel": "평범한 하루 · 알림 없음"
+  },
+  "kpi": {
+    "todaySales": 599900,
+    "avgSales": 604600,
+    "diffPct": -1,
+    "orders": 68,
+    "rain": false
+  },
+  "hourly": {
+    "today": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      38100,
+      65000,
+      47100,
+      50300,
+      95300,
+      139900,
+      106300,
+      57900,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "avg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      37000,
+      67400,
+      46100,
+      50300,
+      98100,
+      140800,
+      106900,
+      58000,
+      47800,
+      55500,
+      84300,
+      99400,
+      56800,
+      18600,
+      0,
+      0,
+      0
+    ],
+    "open": 7,
+    "close": 21
+  },
+  "items": [
+    {
+      "id": "tuna",
+      "name": "참치김밥",
+      "category": "김밥",
+      "prepared": 60,
+      "sold": 31,
+      "left": 29,
+      "pace": 0.94,
+      "eta": null
+    },
+    {
+      "id": "cheese",
+      "name": "치즈김밥",
+      "category": "김밥",
+      "prepared": 52,
+      "sold": 27,
+      "left": 25,
+      "pace": 1,
+      "eta": null
+    },
+    {
+      "id": "bulgogi",
+      "name": "불고기김밥",
+      "category": "김밥",
+      "prepared": 48,
+      "sold": 24,
+      "left": 24,
+      "pace": 0.98,
+      "eta": null
+    },
+    {
+      "id": "tteok",
+      "name": "떡볶이",
+      "category": "분식",
+      "prepared": 85,
+      "sold": 44,
+      "left": 41,
+      "pace": 1.02,
+      "eta": null
+    },
+    {
+      "id": "ramen",
+      "name": "라면",
+      "category": "분식",
+      "prepared": 72,
+      "sold": 37,
+      "left": 35,
+      "pace": 1,
+      "eta": null
+    },
+    {
+      "id": "odeng",
+      "name": "어묵",
+      "category": "분식",
+      "prepared": 90,
+      "sold": 46,
+      "left": 44,
+      "pace": 0.97,
+      "eta": null
+    },
+    {
+      "id": "sundae",
+      "name": "순대",
+      "category": "분식",
+      "prepared": 40,
+      "sold": 17,
+      "left": 23,
+      "pace": 0.93,
+      "eta": null
+    }
+  ],
+  "gates": {
+    "sales_drop": {
+      "status": "not-triggered",
+      "reason": "평소 대비 −1% (기준 −30%)",
+      "reasonKo": "평소 대비 −1% (기준 −30%)",
+      "at": "2026-12-07 15:00",
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "maxFalsePositives": 3,
+      "muted": false
+    },
+    "stockout": {
+      "status": "not-triggered",
+      "reason": "마감 전 소진 예상 메뉴 없음",
+      "reasonKo": "마감 전 소진 예상 메뉴 없음",
+      "at": "2026-12-07 15:00",
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "maxFalsePositives": 3,
+      "muted": false
+    },
+    "closing_summary": {
+      "status": "not-triggered",
+      "reason": "아직 영업 중",
+      "reasonKo": "아직 영업 중",
+      "at": "2026-12-07 15:00",
+      "lastSentDate": null,
+      "falsePositives": 0,
+      "maxFalsePositives": 3,
+      "muted": false
+    }
+  },
+  "feed": [],
+  "briefing": null,
+  "lastRun": {
+    "action": "evaluate",
+    "at": "2026-12-06T19:17:22.193Z",
+    "subscribers": 0,
+    "pushed": false
+  }
+}

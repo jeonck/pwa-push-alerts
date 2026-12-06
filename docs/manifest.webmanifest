@@ -1,0 +1,17 @@
+{
+  "name": "알림 3종 · 사장님 실시간 대시보드",
+  "short_name": "알림3종",
+  "description": "PWA 푸시 알림 모듈(alertkit) 데모 — 매출 급감 · 품절 위험 · 마감 요약",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6f0",
+  "theme_color": "#e0520e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

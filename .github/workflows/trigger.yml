@@ -1,0 +1,85 @@
+name: alert-trigger
+
+# GitHub에는 상시 서버가 없으므로, 이 워크플로가 "알림 서버" 역할을 한다.
+#  - 대시보드의 [실행] 버튼 / Actions 탭의 Run workflow / repository_dispatch 로 트리거
+#  - 알림 엔진을 실행하고, Web Push를 발송하고, 상태(state.json)와 대시보드 데이터(snapshot.json)를 저장소에 커밋
+#  - 운영에서는 아래 schedule 주석을 풀고 REAL_TIME=1 로 실제 시각 기준 평가
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "실행할 동작"
+        type: choice
+        default: evaluate
+        options: [evaluate, test, feedback_fp, unmute, reset_today, init]
+      scenario:
+        description: "데모 시나리오"
+        type: choice
+        default: rainy_slow
+        options: [rainy_slow, hot_menu, closing_day, late_night, normal]
+      sim_time:
+        description: "기준 시각 HH:MM (사업장 현지, 비우면 시나리오 기본)"
+        required: false
+        default: ""
+      alert_id:
+        description: "feedback_fp / unmute 대상 (sales_drop | stockout | closing_summary)"
+        required: false
+        default: ""
+      subscription:
+        description: "푸시 받을 기기의 구독 JSON (대시보드가 자동 입력)"
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [alertkit-trigger]
+  # schedule:
+  #   - cron: "*/30 * * * *"   # 30분마다 실제 시각 기준으로 평가 (REAL_TIME=1)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alert-trigger
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: 가드레일/규칙 테스트
+        run: npm test
+
+      - name: 알림 엔진 실행 + 푸시 발송
+        env:
+          ACTION: ${{ github.event.inputs.action || github.event.client_payload.action || 'evaluate' }}
+          SCENARIO: ${{ github.event.inputs.scenario || github.event.client_payload.scenario || '' }}
+          SIM_TIME: ${{ github.event.inputs.sim_time || github.event.client_payload.sim_time || '' }}
+          ALERT_ID: ${{ github.event.inputs.alert_id || github.event.client_payload.alert_id || '' }}
+          SUBSCRIPTION: ${{ github.event.inputs.subscription || github.event.client_payload.subscription || '' }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT || format('mailto:{0}@users.noreply.github.com', github.repository_owner) }}
+          REAL_TIME: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: node server/run.mjs
+
+      - name: 상태·스냅샷 커밋 (Pages가 자동 재배포)
+        env:
+          MSG_ACTION: ${{ github.event.inputs.action || 'evaluate' }}
+          MSG_SCENARIO: ${{ github.event.inputs.scenario || '' }}
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "alert-bot@users.noreply.github.com"
+          git add docs/data/state.json docs/data/snapshot.json docs/data/server.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "chore(data): ${MSG_ACTION} ${MSG_SCENARIO} [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break || sleep 3; done
