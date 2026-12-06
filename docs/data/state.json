@@ -2,7 +2,7 @@
   "version": 1,
   "alerts": {
     "sales_drop": {
-      "lastSentDate": null,
+      "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "muted": false
     },
@@ -17,17 +17,35 @@
       "muted": false
     }
   },
-  "feed": [],
+  "feed": [
+    {
+      "id": "2026-12-07-sales_drop",
+      "ts": "2026-12-06T19:42:24.991Z",
+      "date": "2026-12-07",
+      "time": "15:00",
+      "alertId": "sales_drop",
+      "title": "매출 급감",
+      "message": "오늘 매출이 평소보다 35% 낮아요. 비 오는 날 패턴과 비슷해요. 저녁 재료 준비량을 줄이는 것을 권해요.",
+      "evidence": [
+        "오늘 오후 3시까지 누적 393,500원",
+        "최근 4주 월요일 평균 604,575원",
+        "차이 −35% (기준 −30%)",
+        "비 오는 날 평균 −31% (표본 7일)"
+      ],
+      "action": {
+        "label": "저녁 재료 준비량 줄이기",
+        "detail": "평소의 65% 수준으로 준비"
+      }
+    }
+  ],
   "lastEval": {
     "sales_drop": {
       "at": "2026-12-07 15:00",
-      "status": "not-triggered",
-      "reason": "평소 대비 −1% (기준 −30%)",
-      "reasonKo": "평소 대비 −1% (기준 −30%)",
+      "status": "sent",
       "metrics": {
-        "cum": 599900,
+        "cum": 393500,
         "avgCum": 604575,
-        "dropPct": 1
+        "dropPct": 35
       }
     },
     "stockout": {

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T19:17:22.191Z",
+  "generatedAt": "2026-12-06T19:42:24.991Z",
   "business": {
     "name": "모닝김밥 분식",
     "open": 7,
@@ -17,15 +17,15 @@
     "upto": 15,
     "weekday": "월",
     "label": "오후 3시 기준",
-    "scenario": "normal",
-    "scenarioLabel": "평범한 하루 · 알림 없음"
+    "scenario": "rainy_slow",
+    "scenarioLabel": "비 오는 날 · 매출 급감"
   },
   "kpi": {
-    "todaySales": 599900,
+    "todaySales": 393500,
     "avgSales": 604600,
-    "diffPct": -1,
-    "orders": 68,
-    "rain": false
+    "diffPct": -35,
+    "orders": 45,
+    "rain": true
   },
   "hourly": {
     "today": [
@@ -36,14 +36,14 @@
       0,
       0,
       0,
-      38100,
+      24400,
+      42900,
+      31000,
+      32800,
       65000,
-      47100,
-      50300,
-      95300,
-      139900,
-      106300,
-      57900,
+      92700,
+      67800,
+      36900,
       0,
       0,
       0,
@@ -89,9 +89,9 @@
       "name": "참치김밥",
       "category": "김밥",
       "prepared": 60,
-      "sold": 31,
-      "left": 29,
-      "pace": 0.94,
+      "sold": 22,
+      "left": 38,
+      "pace": 0.67,
       "eta": null
     },
     {
@@ -99,9 +99,9 @@
       "name": "치즈김밥",
       "category": "김밥",
       "prepared": 52,
-      "sold": 27,
-      "left": 25,
-      "pace": 1,
+      "sold": 17,
+      "left": 35,
+      "pace": 0.63,
       "eta": null
     },
     {
@@ -109,9 +109,9 @@
       "name": "불고기김밥",
       "category": "김밥",
       "prepared": 48,
-      "sold": 24,
-      "left": 24,
-      "pace": 0.98,
+      "sold": 17,
+      "left": 31,
+      "pace": 0.7,
       "eta": null
     },
     {
@@ -119,9 +119,9 @@
       "name": "떡볶이",
       "category": "분식",
       "prepared": 85,
-      "sold": 44,
-      "left": 41,
-      "pace": 1.02,
+      "sold": 29,
+      "left": 56,
+      "pace": 0.67,
       "eta": null
     },
     {
@@ -129,9 +129,9 @@
       "name": "라면",
       "category": "분식",
       "prepared": 72,
-      "sold": 37,
-      "left": 35,
-      "pace": 1,
+      "sold": 25,
+      "left": 47,
+      "pace": 0.68,
       "eta": null
     },
     {
@@ -139,9 +139,9 @@
       "name": "어묵",
       "category": "분식",
       "prepared": 90,
-      "sold": 46,
-      "left": 44,
-      "pace": 0.97,
+      "sold": 33,
+      "left": 57,
+      "pace": 0.7,
       "eta": null
     },
     {
@@ -149,19 +149,19 @@
       "name": "순대",
       "category": "분식",
       "prepared": 40,
-      "sold": 17,
-      "left": 23,
-      "pace": 0.93,
+      "sold": 12,
+      "left": 28,
+      "pace": 0.66,
       "eta": null
     }
   ],
   "gates": {
     "sales_drop": {
-      "status": "not-triggered",
-      "reason": "평소 대비 −1% (기준 −30%)",
-      "reasonKo": "평소 대비 −1% (기준 −30%)",
+      "status": "sent",
+      "reason": null,
+      "reasonKo": null,
       "at": "2026-12-07 15:00",
-      "lastSentDate": null,
+      "lastSentDate": "2026-12-07",
       "falsePositives": 0,
       "maxFalsePositives": 3,
       "muted": false
@@ -187,12 +187,32 @@
       "muted": false
     }
   },
-  "feed": [],
+  "feed": [
+    {
+      "id": "2026-12-07-sales_drop",
+      "ts": "2026-12-06T19:42:24.991Z",
+      "date": "2026-12-07",
+      "time": "15:00",
+      "alertId": "sales_drop",
+      "title": "매출 급감",
+      "message": "오늘 매출이 평소보다 35% 낮아요. 비 오는 날 패턴과 비슷해요. 저녁 재료 준비량을 줄이는 것을 권해요.",
+      "evidence": [
+        "오늘 오후 3시까지 누적 393,500원",
+        "최근 4주 월요일 평균 604,575원",
+        "차이 −35% (기준 −30%)",
+        "비 오는 날 평균 −31% (표본 7일)"
+      ],
+      "action": {
+        "label": "저녁 재료 준비량 줄이기",
+        "detail": "평소의 65% 수준으로 준비"
+      }
+    }
+  ],
   "briefing": null,
   "lastRun": {
-    "action": "evaluate",
-    "at": "2026-12-06T19:17:22.193Z",
+    "action": "init",
+    "at": "2026-12-06T19:42:24.994Z",
     "subscribers": 0,
-    "pushed": false
+    "pushed": true
   }
 }
